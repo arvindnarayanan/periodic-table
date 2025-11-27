@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Interactive periodic table of elements with detailed information, search, and category filters">
+  <meta name="keywords" content="periodic table, chemistry, elements, interactive, educational">
+  <title>Interactive Periodic Table - Explore Chemical Elements</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>Periodic Table</h1>
+      <p class="subtitle">Explore all 118 chemical elements interactively</p>
+    </header>
+
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search elements by name, symbol, or atomic number..."
+          autocomplete="off">
+      </div>
+
+      <div class="category-filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="alkali-metal">Alkali Metals</button>
+        <button class="filter-btn" data-category="alkaline-earth-metal">Alkaline Earth</button>
+        <button class="filter-btn" data-category="transition-metal">Transition Metals</button>
+        <button class="filter-btn" data-category="post-transition-metal">Post-Transition</button>
+        <button class="filter-btn" data-category="metalloid">Metalloids</button>
+        <button class="filter-btn" data-category="nonmetal">Nonmetals</button>
+        <button class="filter-btn" data-category="halogen">Halogens</button>
+        <button class="filter-btn" data-category="noble-gas">Noble Gases</button>
+      </div>
+    </div>
+
+    <div class="periodic-table" id="periodicTable"></div>
+
+    <div class="lanthanides-actinides">
+      <div class="lanthanides">
+        <h3 class="series-label">Lanthanides</h3>
+        <div class="series-grid" id="lanthanidesGrid"></div>
+      </div>
+
+      <div class="actinides">
+        <h3 class="series-label">Actinides</h3>
+        <div class="series-grid" id="actinidesGrid"></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-color" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+        <span class="legend-label">Alkali Metals</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+        <span class="legend-label">Alkaline Earth Metals</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+        <span class="legend-label">Transition Metals</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+        <span class="legend-label">Post-Transition Metals</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+        <span class="legend-label">Metalloids</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);"></div>
+        <span class="legend-label">Nonmetals</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);"></div>
+        <span class="legend-label">Halogens</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);"></div>
+        <span class="legend-label">Noble Gases</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);"></div>
+        <span class="legend-label">Lanthanides</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color" style="background: linear-gradient(135deg, #ffc3a0 0%, #ffafbd 100%);"></div>
+        <span class="legend-label">Actinides</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Element Detail Modal -->
+  <div class="element-detail" id="elementDetail">
+    <div class="detail-content">
+      <button class="close-btn" id="closeDetail">&times;</button>
+
+      <div class="detail-header">
+        <div class="detail-symbol" id="detailSymbol"></div>
+        <div class="detail-info">
+          <h2 id="detailName"></h2>
+          <span class="category-badge" id="detailCategory"></span>
+        </div>
+      </div>
+
+      <!-- Electron Shell Animation and Wikipedia Image -->
+      <div class="visual-section">
+        <div class="electron-animation" id="electronAnimation">
+          <div class="nucleus"></div>
+        </div>
+        <div class="wikipedia-image">
+          <img id="wikiImage" src="" alt="Element sample" style="display: none;">
+          <div class="image-loading">Loading image...</div>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label>Atomic Number</label>
+          <value id="detailNumber"></value>
+        </div>
+        <div class="detail-item">
+          <label>Atomic Mass</label>
+          <value id="detailMass"></value>
+        </div>
+        <div class="detail-item">
+          <label>Group</label>
+          <value id="detailGroup"></value>
+        </div>
+        <div class="detail-item">
+          <label>Period</label>
+          <value id="detailPeriod"></value>
+        </div>
+        <div class="detail-item">
+          <label>State</label>
+          <value id="detailState"></value>
+        </div>
+        <div class="detail-item">
+          <label>Discovered</label>
+          <value id="detailDiscovered"></value>
+        </div>
+        <div class="detail-item">
+          <label>Electronegativity</label>
+          <value id="detailElectronegativity"></value>
+        </div>
+        <div class="detail-item">
+          <label>Electron Configuration</label>
+          <value id="detailElectronConfig"></value>
+        </div>
+      </div>
+
+      <div class="detail-description" id="detailDescription"></div>
+    </div>
+  </div>
+
+  <script src="elements.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
